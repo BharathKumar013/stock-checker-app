@@ -1,0 +1,33 @@
+{
+  "name": "stock-checker-app",
+  "version": "1.0.0",
+  "description": "A modern, responsive Single Page Application for stock management with admin authentication and guest access",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 8000 --cors",
+    "dev": "http-server -p 8000 --cors -o",
+    "serve": "http-server -p 8000 --cors"
+  },
+  "keywords": [
+    "stock",
+    "inventory",
+    "management",
+    "spa",
+    "javascript",
+    "html",
+    "css"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/stock-checker-app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/stock-checker-app/issues"
+  },
+  "homepage": "https://github.com/yourusername/stock-checker-app#readme"
+}

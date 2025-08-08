@@ -13,6 +13,10 @@ class StockCheckerSPA {
         this.handleRouting();
         this.checkAuthStatus();
         this.loadStockData();
+        this.createDefaultAdmins(); // Create default admin accounts
+        
+        // Show default admin info on first visit
+        this.showDefaultAdminInfo();
     }
 
     setupEventListeners() {
@@ -36,6 +40,12 @@ class StockCheckerSPA {
         const registerForm = document.getElementById('registerForm');
         if (registerForm) {
             registerForm.addEventListener('submit', (e) => this.handleAdminRegistration(e));
+        }
+
+        // Reset admin accounts button
+        const resetAdminBtn = document.getElementById('reset-admin-btn');
+        if (resetAdminBtn) {
+            resetAdminBtn.addEventListener('click', () => this.resetAdminAccounts());
         }
 
         // Logout
@@ -303,6 +313,39 @@ class StockCheckerSPA {
     getRegisteredAdmins() {
         const savedAdmins = localStorage.getItem('registeredAdmins');
         return savedAdmins ? JSON.parse(savedAdmins) : [];
+    }
+
+    // Add a method to create default admin accounts for deployment
+    createDefaultAdmins() {
+        const existingAdmins = this.getRegisteredAdmins();
+        
+        // Check if default admin already exists
+        const hasDefaultAdmin = existingAdmins.find(admin => admin.username === 'admin');
+        
+        if (!hasDefaultAdmin) {
+            const defaultAdmin = {
+                id: Date.now(),
+                name: 'Default Admin',
+                username: 'admin',
+                email: 'admin@stockchecker.com',
+                password: 'admin',
+                role: 'admin',
+                createdAt: new Date().toISOString(),
+                isDefault: true
+            };
+            
+            existingAdmins.push(defaultAdmin);
+            localStorage.setItem('registeredAdmins', JSON.stringify(existingAdmins));
+        }
+        
+        return existingAdmins;
+    }
+
+    // Add a method to reset admin accounts (useful for deployment)
+    resetAdminAccounts() {
+        localStorage.removeItem('registeredAdmins');
+        this.createDefaultAdmins();
+        this.showNotification('Admin accounts reset to default. Use admin/admin to login.', 'success');
     }
 
     handleLogout() {
@@ -708,6 +751,14 @@ class StockCheckerSPA {
                 }
             }, 300);
         }, 3000);
+    }
+
+    showDefaultAdminInfo() {
+        const hasShownInfo = localStorage.getItem('hasShownAdminInfo');
+        if (!hasShownInfo) {
+            this.showNotification('Default admin: admin/admin. Click "Reset Admin Accounts" if login fails.', 'info');
+            localStorage.setItem('hasShownAdminInfo', 'true');
+        }
     }
 }
 
